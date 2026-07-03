@@ -20,6 +20,7 @@
 public class Privacy.Backends.Location : Privacy.AbstractBackend {
     public override string ICON_NAME { get { return "find-location-symbolic"; } }
     private const string BACKEND_NAME = _("Location");
+    private const string BACKEND_DESCRIPTION = _("These apps are accessing your location right now. Open Privacy Settings to review or change location permissions.");
 
     private const string GEOCLUE_BUS_NAME = "org.freedesktop.GeoClue2";
     private const string GEOCLUE_MANAGER_BUS_PATH = "/org/freedesktop/GeoClue2/Manager";
@@ -29,7 +30,7 @@ public class Privacy.Backends.Location : Privacy.AbstractBackend {
     private Widgets.AppList app_list_widget;
 
     public Location () {
-        app_list_widget = new Widgets.AppList (BACKEND_NAME);
+        app_list_widget = new Widgets.AppList (BACKEND_NAME, BACKEND_DESCRIPTION);
     }
 
     public override Gtk.Widget get_app_list () {

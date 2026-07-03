@@ -62,7 +62,7 @@ public class Privacy.Indicator : Wingpanel.Indicator {
             main_grid.set_orientation (Gtk.Orientation.VERTICAL);
 
             settings = new Gtk.ModelButton () {
-                text = _("Privacy Settings…")
+                text = _("Manage Privacy Permissions…")
             };
 
             foreach (var backend in backends) {

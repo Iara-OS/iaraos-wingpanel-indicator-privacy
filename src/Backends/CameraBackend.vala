@@ -20,6 +20,7 @@
 public class Privacy.Backends.Camera : Privacy.AbstractBackend {
     public override string ICON_NAME { get { return "camera-video-symbolic"; } }
     private const string BACKEND_NAME = _("Camera");
+    private const string BACKEND_DESCRIPTION = _("These apps are accessing your camera right now. Open Privacy Settings to review or change camera permissions.");
 
     private Widgets.AppList app_list_widget;
     private bool icon_visible = false;
@@ -28,7 +29,7 @@ public class Privacy.Backends.Camera : Privacy.AbstractBackend {
     private Gee.HashMap<int, AppInfo> appinfo_by_pid;
 
     public Camera () {
-        app_list_widget = new Widgets.AppList (BACKEND_NAME);
+        app_list_widget = new Widgets.AppList (BACKEND_NAME, BACKEND_DESCRIPTION);
         appinfo_by_pid = new Gee.HashMap<int, AppInfo> ();
         app_matcher = Bamf.Matcher.get_default ();
         lsof_outputs = new Gee.ArrayList<string> ();

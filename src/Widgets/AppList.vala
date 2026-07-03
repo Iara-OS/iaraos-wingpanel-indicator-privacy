@@ -19,10 +19,11 @@
 
 public class Privacy.Widgets.AppList : Gtk.Revealer {
     private string title;
+    private string description;
     private Gtk.Grid main_grid;
     private Gee.HashSet<AppListRow> app_list;
 
-    public AppList (string title) {
+    public AppList (string title, string description) {
         main_grid = new Gtk.Grid ();
         main_grid.orientation = Gtk.Orientation.VERTICAL;
         app_list = new Gee.HashSet<AppListRow> ();
@@ -30,6 +31,7 @@ public class Privacy.Widgets.AppList : Gtk.Revealer {
         add (main_grid);
 
         this.title = title;
+        this.description = description;
         update_list ();
     }
 
@@ -45,7 +47,8 @@ public class Privacy.Widgets.AppList : Gtk.Revealer {
         var title_label = new Granite.HeaderLabel (_("Apps Using %s").printf (title)) {
             margin_end = 12,
             margin_bottom = 6,
-            hexpand = true
+            hexpand = true,
+            secondary_text = description
         };
 
         main_grid.add (title_label);
