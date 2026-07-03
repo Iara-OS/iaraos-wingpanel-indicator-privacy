@@ -4,7 +4,7 @@
   <id>io.elementary.wingpanel.privacy</id>
   <extends>io.elementary.wingpanel</extends>
   <name>Privacy Indicator</name>
-  <summary>Warns of privacy related events</summary>
+  <summary>Shows active privacy access and opens permission review</summary>
   <icon type="stock">preferences-system-privacy</icon>
   <releases>
   </releases>

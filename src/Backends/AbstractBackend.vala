@@ -19,6 +19,7 @@
 
 public abstract class Privacy.AbstractBackend {
     public abstract string ICON_NAME { get; }
+    public abstract string STATUS_LABEL { get; }
 
     public abstract signal void activated ();
     public abstract signal void deactivated ();

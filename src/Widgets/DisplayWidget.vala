@@ -34,6 +34,7 @@ public class Privacy.Widgets.DisplayWidget : Gtk.Box {
         var icon = new Gtk.Image ();
         icon.icon_name = backend.ICON_NAME;
         icon.icon_size = Gtk.IconSize.LARGE_TOOLBAR;
+        icon.tooltip_text = backend.STATUS_LABEL;
 
         revealer.add (icon);
         add (revealer);

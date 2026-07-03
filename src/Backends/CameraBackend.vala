@@ -19,8 +19,9 @@
 
 public class Privacy.Backends.Camera : Privacy.AbstractBackend {
     public override string ICON_NAME { get { return "camera-video-symbolic"; } }
+    public override string STATUS_LABEL { get { return _("Camera in Use"); } }
     private const string BACKEND_NAME = _("Camera");
-    private const string BACKEND_DESCRIPTION = _("These apps are accessing your camera right now. Open Privacy Settings to review or change camera permissions.");
+    private const string BACKEND_DESCRIPTION = _("These apps are accessing your camera right now. Open Privacy Settings to review or revoke camera permissions.");
 
     private Widgets.AppList app_list_widget;
     private bool icon_visible = false;
