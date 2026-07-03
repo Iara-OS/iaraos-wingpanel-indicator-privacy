@@ -62,7 +62,8 @@ public class Privacy.Indicator : Wingpanel.Indicator {
             main_grid.set_orientation (Gtk.Orientation.VERTICAL);
 
             settings = new Gtk.ModelButton () {
-                text = _("Review and Revoke Permissions…")
+                text = _("Review and Revoke Permissions…"),
+                tooltip_text = _("Open Privacy Settings to review or revoke camera and location permissions.")
             };
 
             foreach (var backend in backends) {
@@ -84,6 +85,16 @@ public class Privacy.Indicator : Wingpanel.Indicator {
             AppInfo.launch_default_for_uri ("settings://security/privacy", null);
         } catch (Error e) {
             warning ("%s", e.message);
+
+            var dialog = new Granite.MessageDialog.with_image_from_icon_name (
+                _("Could Not Open Privacy Settings"),
+                _("Open System Settings and search for Privacy to review or revoke camera and location permissions."),
+                "dialog-error",
+                Gtk.ButtonsType.CLOSE
+            );
+            dialog.show_error_details (e.message);
+            dialog.response.connect (dialog.destroy);
+            dialog.present ();
         }
     }
 
